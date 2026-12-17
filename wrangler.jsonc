@@ -14,7 +14,7 @@
     {
       "binding": "DB",
       "database_name": "restoran-pos",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "de14079a-ebb2-4f00-82a4-2dca6d1d020a",
       "migrations_dir": "migrations"
     }
   ],
