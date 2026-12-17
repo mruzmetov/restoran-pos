@@ -1,0 +1,4 @@
+JWT_SECRET=bu-yerga-uzun-tasodifiy-satr
+# TELEGRAM_BOT_TOKEN=
+# TELEGRAM_CHAT_ID=
+# SYNC_KEY=  (lokal server bilan sinxronizatsiya, kamida 32 belgi)

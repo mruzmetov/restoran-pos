@@ -1,0 +1,56 @@
+{
+  "name": "restoran-pos",
+  "version": "5.0.0",
+  "description": "",
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"wrangler dev --port 8787\" \"vite\"",
+    "build": "tsc -p . && tsc -p local && vite build",
+    "preview": "npm run build && vite preview",
+    "deploy": "npm run build && wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply restoran-pos --local",
+    "db:seed:local": "wrangler d1 execute restoran-pos --local --file=seed/demo.sql",
+    "db:migrate:remote": "wrangler d1 migrations apply restoran-pos --remote",
+    "test": "vitest run",
+    "deploy:ci": "wrangler d1 migrations apply restoran-pos --remote && wrangler deploy",
+    "local:build": "esbuild local/server.ts --bundle --platform=node --format=esm --packages=external --target=node22 --outfile=local/dist/server.mjs --log-level=warning",
+    "local": "npm run build && npm run local:build && node --no-warnings local/dist/server.mjs",
+    "local:start": "node --no-warnings local/dist/server.mjs",
+    "local:seed": "npm run local:build && node --no-warnings local/dist/server.mjs seed"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@ant-design/icons": "^6.3.4",
+    "@hono/node-server": "^2.1.13",
+    "antd": "^6.7.3",
+    "dayjs": "^1.11.23",
+    "hono": "^4.13.26",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.7",
+    "recharts": "^3.11.3",
+    "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "@types/node": "^26.6.12",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.1",
+    "concurrently": "^10.1.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  }
+}
